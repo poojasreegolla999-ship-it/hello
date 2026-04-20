@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Simple Face</h2>
+<canvas id="face" width="200" height="200" style="border:1px solid black;"></canvas>
+
+<script>
+    var canvas = document.getElementById("face");
+    var ctx = canvas.getContext("2d");
+
+    // Head
+    ctx.beginPath();
+    ctx.arc(100, 100, 80, 0, 2 * Math.PI);
+    ctx.fillStyle = "yellow";
+    ctx.fill();
+
+    // Eyes
+    ctx.fillStyle = "black";
+    ctx.beginPath();
+    ctx.arc(70, 80, 10, 0, 2 * Math.PI);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(130, 80, 8, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // Smile
+    ctx.beginPath();
+    ctx.arc(100, 120, 40, 0, Math.PI);
+    ctx.stroke();
+</script>
+</body>
+</html>

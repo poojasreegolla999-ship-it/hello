@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>All-in-One Video Player</h2>
+
+<video id="myVideo" width="400" height="250" controls>
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+</video>
+
+<br><br>
+
+<button onclick="playVideo()">Play</button>
+<button onclick="pauseVideo()">Pause</button>
+<button onclick="toggleLoop()" id="loopBtn">Enable Loop</button>
+
+<p id="status">Status: Ready | Loop: OFF</p>
+
+<script>
+    var myVideo = document.getElementById("myVideo");
+
+    function playVideo() {
+        myVideo.play();
+        document.getElementById("status").innerHTML = "Status: Playing | Loop: " + (myVideo.loop ? "ON" : "OFF");
+    }
+
+    function pauseVideo() {
+        myVideo.pause();
+        document.getElementById("status").innerHTML = "Status: Paused | Loop: " + (myVideo.loop ? "ON" : "OFF");
+    }
+
+    function toggleLoop() {
+        myVideo.loop = !myVideo.loop;
+
+        document.getElementById("loopBtn").innerHTML =
+            myVideo.loop ? "Disable Loop" : "Enable Loop";
+
+        document.getElementById("status").innerHTML =
+            "Status: " + (myVideo.paused ? "Paused" : "Playing") +
+            " | Loop: " + (myVideo.loop ? "ON" : "OFF");
+    }
+</script>
+
+</body>
+</html>
